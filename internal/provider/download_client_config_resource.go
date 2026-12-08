@@ -35,11 +35,12 @@ type DownloadClientConfigResource struct {
 
 // DownloadClientConfig describes the download client config data model.
 type DownloadClientConfig struct {
-	DownloadClientWorkingFolders     types.String `tfsdk:"download_client_working_folders"`
-	ID                               types.Int64  `tfsdk:"id"`
-	CheckForFinishedDownloadInterval types.Int64  `tfsdk:"check_for_finished_download_interval"`
-	EnableCompletedDownloadHandling  types.Bool   `tfsdk:"enable_completed_download_handling"`
-	AutoRedownloadFailed             types.Bool   `tfsdk:"auto_redownload_failed"`
+	DownloadClientWorkingFolders              types.String `tfsdk:"download_client_working_folders"`
+	ID                                        types.Int64  `tfsdk:"id"`
+	CheckForFinishedDownloadInterval          types.Int64  `tfsdk:"check_for_finished_download_interval"`
+	EnableCompletedDownloadHandling           types.Bool   `tfsdk:"enable_completed_download_handling"`
+	AutoRedownloadFailed                      types.Bool   `tfsdk:"auto_redownload_failed"`
+	AutoRedownloadFailedFromInteractiveSearch types.Bool   `tfsdk:"auto_redownload_failed_from_interactive_search"`
 }
 
 func (r *DownloadClientConfigResource) Metadata(_ context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
@@ -63,6 +64,10 @@ func (r *DownloadClientConfigResource) Schema(_ context.Context, _ resource.Sche
 			},
 			"auto_redownload_failed": schema.BoolAttribute{
 				MarkdownDescription: "Auto Redownload Failed flag.",
+				Required:            true,
+			},
+			"auto_redownload_failed_from_interactive_search": schema.BoolAttribute{
+				MarkdownDescription: "Auto Redownload Failed From Interactive Search flag.",
 				Required:            true,
 			},
 			"check_for_finished_download_interval": schema.Int64Attribute{
@@ -177,6 +182,7 @@ func (r *DownloadClientConfigResource) ImportState(ctx context.Context, _ resour
 func (c *DownloadClientConfig) write(downloadClientConfig *radarr.DownloadClientConfigResource) {
 	c.EnableCompletedDownloadHandling = types.BoolValue(downloadClientConfig.GetEnableCompletedDownloadHandling())
 	c.AutoRedownloadFailed = types.BoolValue(downloadClientConfig.GetAutoRedownloadFailed())
+	c.AutoRedownloadFailedFromInteractiveSearch = types.BoolValue(downloadClientConfig.GetAutoRedownloadFailedFromInteractiveSearch())
 	c.CheckForFinishedDownloadInterval = types.Int64Value(int64(downloadClientConfig.GetCheckForFinishedDownloadInterval()))
 	c.ID = types.Int64Value(int64(downloadClientConfig.GetId()))
 	c.DownloadClientWorkingFolders = types.StringValue(downloadClientConfig.GetDownloadClientWorkingFolders())
@@ -185,6 +191,7 @@ func (c *DownloadClientConfig) write(downloadClientConfig *radarr.DownloadClient
 func (c *DownloadClientConfig) read() *radarr.DownloadClientConfigResource {
 	config := radarr.NewDownloadClientConfigResource()
 	config.SetAutoRedownloadFailed(c.AutoRedownloadFailed.ValueBool())
+	config.SetAutoRedownloadFailedFromInteractiveSearch(c.AutoRedownloadFailedFromInteractiveSearch.ValueBool())
 	config.SetCheckForFinishedDownloadInterval(int32(c.CheckForFinishedDownloadInterval.ValueInt64()))
 	config.SetId(int32(c.ID.ValueInt64()))
 	config.SetEnableCompletedDownloadHandling(c.EnableCompletedDownloadHandling.ValueBool())
