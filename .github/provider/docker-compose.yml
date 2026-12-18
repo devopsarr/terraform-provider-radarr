@@ -2,7 +2,7 @@
 version: "3.9"
 services:
   radarr:
-    image: ghcr.io/hotio/radarr:release-7.0.3.10918@sha256:dd6887a0b3b263e2615ab17c748198f5bf36afd7884178a5a6cc3c62ba3e87fa
+    image: ghcr.io/hotio/radarr:release-7.0.3.10918@sha256:3e0ec8d0ed19d8b4f12ddeae0ecddae2b08f463efa48fcaa381609b72016a9b5
     container_name: radarr
     depends_on:
       - transmission
